@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f8">
+  <meta name="description" content="Классификация одежды, обуви и аксессуаров с помощью свёрточной нейросети Fashion-MNIST.">
+  <title>Модельер · Fashion-MNIST</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span>Модельер</div>
+      <span class="dataset">Fashion-MNIST</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Что за вещь?</h1>
+        <p>Загрузите изображение одежды, обуви или аксессуара и узнайте, к какому классу его отнесёт нейросеть.</p>
+      </div>
+      <div class="metric">
+        <span class="metric-value" id="accuracy">—</span>
+        <span>точность на тесте</span>
+        <small id="test-size"></small>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <section class="card input-card" aria-labelledby="input-title">
+        <h2 id="input-title">Изображение</h2>
+        <div class="drop-zone" id="drop-zone">
+          <span aria-hidden="true" class="upload-icon"></span>
+          <p>Перетащите сюда изображение</p>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+          <button class="choose-file" type="button" id="choose-file" disabled>Выбрать файл</button>
+          <small>PNG, JPEG или WebP до 10 МБ</small>
+        </div>
+        <div class="input-options">
+          <p id="input-source">Выберите свой файл или пример ниже.</p>
+          <label class="invert-option"><input type="checkbox" id="invert" disabled>Инвертировать светлый фон</label>
+          <p id="error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title" id="result" aria-busy="true">
+        <h2 id="result-title">Предсказание</h2>
+        <div class="prediction-layout">
+          <figure class="preview">
+            <canvas id="preview" width="28" height="28" role="img" aria-label="Изображение, поданное в нейросеть"></canvas>
+            <figcaption>Вход модели · 28×28</figcaption>
+          </figure>
+          <div class="prediction">
+            <p id="result-status" role="status" class="visually-hidden">Загрузка модели</p>
+            <p id="top-class" class="top-class">Загрузка модели</p>
+            <ol id="ranking" class="ranking" aria-label="Три наиболее вероятных класса"></ol>
+          </div>
+        </div>
+        <p class="result-note">Модель обучена на маленьких серых изображениях. Сложный фон и несколько предметов снижают точность.</p>
+      </section>
+    </div>
+
+    <section class="examples card" aria-labelledby="samples-title">
+      <h2 id="samples-title">Примеры из теста</h2>
+      <div class="sample-grid" id="samples"></div>
+    </section>
+    <footer>Изображения обрабатываются Python-сервером.</footer>
+  </main>
+</body>
+</html>
